@@ -145,6 +145,7 @@ const updateSky = () => {
   const sky = state.skySelect.value;
   state.displaySky.textContent = skyOptions[sky];
   state.gardenContent.className = `garden__content ${sky.toLowerCase()}`;
+  document.body.className = sky.toLowerCase();
 };
 
 const handleEvent = () =>{

@@ -56,12 +56,12 @@ body {
     background-color: #1b69f9;
     border: none;
     color: white;
-    padding: 15px 32px;
+    padding: 0.6rem 1rem;
     text-align: center;
     text-decoration: none;
     display: inline-block;
-    font-size: 16px;
-    border-radius: 10px
+    font-size: 0.9rem;
+    border-radius: 10px;
 }
 
 .sky__section {
@@ -192,4 +192,71 @@ button {
 .scale {
     font-size: 3rem;
     margin-left: 0.5rem;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+#sky {
+    animation: float 3s ease-in-out infinite;
+}
+
+.temp_button {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+body::before,
+body::after {
+    position: fixed;
+    top: 10%;
+    font-size: 4.5rem;
+    opacity: 0.25;
+    z-index: -1;
+    pointer-events: none;
+    user-select: none;
+}
+
+body::before {
+    left: -10%;
+    animation: driftAcross 22s linear infinite;
+}
+
+body::after {
+    top: 62%;
+    left: -15%;
+    font-size: 3.5rem;
+    opacity: 0.2;
+    animation: driftAcross 30s linear infinite 6s;
+}
+
+body.sunny::before { content: "☀️   🌤️"; }
+body.sunny::after  { content: "✨   ☀️"; }
+
+body.cloudy::before { content: "☁️      🌥️"; }
+body.cloudy::after  { content: "⛅      ☁️"; }
+
+body.rainy::before { content: "🌧️   💧   🌧️"; }
+body.rainy::after  { content: "💧   ☔   💧"; }
+
+body.snowy::before { content: "❄️   🌨️   ❄️"; }
+body.snowy::after  { content: "☃️   ❄️   🌨️"; }
+
+@keyframes driftAcross {
+    0% {
+        transform: translateX(-15vw) translateY(0);
+    }
+    50% {
+        transform: translateX(55vw) translateY(-18px);
+    }
+    100% {
+        transform: translateX(115vw) translateY(0);
+    }
 }
